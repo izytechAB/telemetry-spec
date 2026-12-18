@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/command_result.schema.json",
+  "title": "Telemetry v2 message: command_result",
+  "allOf": [
+    {
+      "$ref": "envelope-light.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "command_id",
+        "action",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "const": "command_result"
+        },
+        "command_id": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "action": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "received",
+            "running",
+            "completed",
+            "failed"
+          ]
+        },
+        "error": {
+          "type": "string"
+        },
+        "result": {
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

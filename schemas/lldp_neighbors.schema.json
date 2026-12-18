@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/lldp_neighbors.schema.json",
+  "title": "Telemetry v2 message: lldp_neighbors",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "neighbors"
+      ],
+      "properties": {
+        "kind": {
+          "const": "lldp_neighbors"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "neighbors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name",
+              "chassis_id",
+              "port_id"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "chassis_id": {
+                "type": "string"
+              },
+              "chassis_id_subtype": {
+                "type": "string"
+              },
+              "port_id": {
+                "type": "string"
+              },
+              "port_id_subtype": {
+                "type": "string"
+              },
+              "port_desc": {
+                "type": "string"
+              },
+              "sys_name": {
+                "type": "string"
+              },
+              "sys_desc": {
+                "type": "string"
+              },
+              "mgmt_addrs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ttl_sec": {
+                "type": "integer"
+              },
+              "port_vlan": {
+                "type": "integer"
+              },
+              "poe": {
+                "type": "object",
+                "properties": {
+                  "power_type": {
+                    "enum": [
+                      "pse",
+                      "pd"
+                    ]
+                  },
+                  "class": {
+                    "type": "integer"
+                  },
+                  "request_w": {
+                    "type": "number"
+                  },
+                  "alloc_w": {
+                    "type": "number"
+                  }
+                }
+              },
+              "last_seen": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

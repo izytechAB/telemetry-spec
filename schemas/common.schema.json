@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/common.schema.json",
+  "title": "Common definitions",
+  "description": "Shared building blocks referenced by the per-kind schemas.",
+  "$defs": {
+    "path_rtt": {
+      "type": "object",
+      "required": [
+        "ok"
+      ],
+      "properties": {
+        "ms": {
+          "type": "number"
+        },
+        "measured_at": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "udp_echo",
+            "icmp",
+            "snmp_get"
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "sent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "received": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "loss_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rtt_min_ms": {
+          "type": "number"
+        },
+        "rtt_avg_ms": {
+          "type": "number"
+        },
+        "rtt_max_ms": {
+          "type": "number"
+        },
+        "jitter_ms": {
+          "type": "number"
+        },
+        "payload_bytes": {
+          "type": "integer"
+        },
+        "interval_ms": {
+          "type": "integer"
+        },
+        "ttl": {
+          "type": "integer"
+        }
+      }
+    },
+    "mac_bind": {
+      "type": "object",
+      "required": [
+        "type",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "vlan",
+            "subif"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "vlan_tag": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "cvlan",
+            "svlan",
+            "bvlan",
+            "unknown"
+          ]
+        },
+        "tpid": {
+          "type": "string",
+          "pattern": "^0x[0-9a-f]{4}$"
+        },
+        "any": {
+          "type": "boolean"
+        },
+        "inner": {
+          "$ref": "common.schema.json#/$defs/vlan_tag"
+        }
+      }
+    },
+    "mac_domain": {
+      "type": "string",
+      "enum": [
+        "vlan",
+        "bridge",
+        "vpls",
+        "spb",
+        "vxlan",
+        "evpn_vxlan",
+        "evpn_mpls",
+        "l2gre",
+        "evb",
+        "local",
+        "unknown"
+      ]
+    },
+    "mac_operation": {
+      "type": "string",
+      "enum": [
+        "forward",
+        "drop",
+        "quarantine",
+        "restricted",
+        "unknown"
+      ]
+    },
+    "mac_service": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "instance_id": {
+          "type": "integer"
+        },
+        "attach": {
+          "type": "string",
+          "enum": [
+            "access",
+            "network"
+          ]
+        },
+        "endpoint": {
+          "type": "string"
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "type",
+        "if_name",
+        "vlan",
+        "mac",
+        "at"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "learned",
+            "seen",
+            "lost"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "if_name": {
+          "type": "string"
+        },
+        "if_index": {
+          "type": "integer"
+        },
+        "vlan": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "mac": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){5}$"
+        },
+        "method": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "first_seen": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_seen": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "health_status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "warning",
+        "critical",
+        "failed",
+        "absent",
+        "off",
+        "unknown"
+      ]
+    }
+  }
+}

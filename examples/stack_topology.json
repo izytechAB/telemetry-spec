@@ -1,0 +1,66 @@
+{
+  "v": 2,
+  "kind": "stack_topology",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 15,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "redundant": true,
+  "members": [
+    {
+      "unit": "1",
+      "role": "primary",
+      "model": "XR-100",
+      "serial": "EX0123456789",
+      "software": "1.4.2",
+      "mac": "00:00:5e:00:53:bb",
+      "oper_status": "up",
+      "priority": 100,
+      "uptime_sec": 518400,
+      "links": [
+        "stack1"
+      ],
+      "neighbors": [
+        "2"
+      ],
+      "hw_rev": "03",
+      "part_number": "XR-100-A"
+    },
+    {
+      "unit": "2",
+      "role": "secondary",
+      "model": "XR-100",
+      "serial": "EX0123456790",
+      "software": "1.4.2",
+      "mac": "00:00:5e:00:53:bc",
+      "oper_status": "up",
+      "priority": 90,
+      "uptime_sec": 518300,
+      "links": [
+        "stack1"
+      ],
+      "neighbors": [
+        "1"
+      ],
+      "hw_rev": "03",
+      "part_number": "XR-100-A"
+    }
+  ]
+}

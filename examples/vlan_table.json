@@ -1,0 +1,53 @@
+{
+  "v": 2,
+  "kind": "vlan_table",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 11,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "vlans": [
+    {
+      "id": 100,
+      "name": "customers",
+      "admin_status": "up",
+      "oper_status": "up",
+      "type": "cvlan",
+      "tagged": [
+        "sfp1"
+      ],
+      "untagged": [
+        "eth3",
+        "eth4"
+      ],
+      "mtu": 1500,
+      "ip_interface": "198.51.100.1/24"
+    },
+    {
+      "id": 200,
+      "name": "voice",
+      "admin_status": "up",
+      "oper_status": "up",
+      "tagged": [
+        "sfp1",
+        "eth3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/qos_queue_stats.schema.json",
+  "title": "Telemetry v2 message: qos_queue_stats",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "queues"
+      ],
+      "properties": {
+        "kind": {
+          "const": "qos_queue_stats"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "packet_counter_bits": {
+          "enum": [
+            32,
+            64
+          ]
+        },
+        "byte_counter_bits": {
+          "enum": [
+            32,
+            64
+          ]
+        },
+        "refresh_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "queues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name",
+              "queue",
+              "tx_packets",
+              "tx_bytes"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "queue": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "priority": {
+                "enum": [
+                  "high",
+                  "low"
+                ]
+              },
+              "tx_packets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "tx_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "drop_packets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "drop_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/interface_state.schema.json",
+  "title": "Telemetry v2 message: interface_state",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "interfaces"
+      ],
+      "properties": {
+        "kind": {
+          "const": "interface_state"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "state"
+                ]
+              },
+              {
+                "required": [
+                  "oper_status"
+                ]
+              }
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "state": {
+                "type": "object",
+                "properties": {
+                  "alias": {
+                    "type": "string"
+                  },
+                  "pvid": {
+                    "type": "integer"
+                  },
+                  "port_mode": {
+                    "enum": [
+                      "access",
+                      "trunk",
+                      "hybrid",
+                      "routed",
+                      "unknown"
+                    ]
+                  },
+                  "lag": {
+                    "type": "string"
+                  },
+                  "mtu": {
+                    "type": "integer"
+                  },
+                  "auto_neg": {
+                    "type": "boolean"
+                  },
+                  "bridge": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Name of the bridge, virtual switch or bridge-group the interface is currently a member of. Omitted when the interface is not a bridge member or on devices with a single flat switching domain. Senders SHOULD write it inside `state`; receivers MUST also accept it on the row."
+                  }
+                }
+              },
+              "oper_status": {
+                "type": "string"
+              },
+              "admin_status": {
+                "type": "string"
+              },
+              "speed_mbps": {
+                "type": "integer"
+              },
+              "duplex": {
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "media": {
+                "type": "string"
+              },
+              "alias": {
+                "type": "string"
+              },
+              "pvid": {
+                "type": "integer"
+              },
+              "port_mode": {
+                "enum": [
+                  "access",
+                  "trunk",
+                  "hybrid",
+                  "routed",
+                  "unknown"
+                ]
+              },
+              "lag": {
+                "type": "string"
+              },
+              "mtu": {
+                "type": "integer"
+              },
+              "auto_neg": {
+                "type": "boolean"
+              },
+              "bridge": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Name of the bridge, virtual switch or bridge-group the interface is currently a member of. Omitted when the interface is not a bridge member or on devices with a single flat switching domain. Senders SHOULD write it inside `state`; receivers MUST also accept it on the row."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

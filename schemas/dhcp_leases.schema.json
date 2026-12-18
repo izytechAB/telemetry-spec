@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/dhcp_leases.schema.json",
+  "title": "Telemetry v2 message: dhcp_leases",
+  "description": "DHCP server lease table snapshot (IPv4). Complete per run_id across all parts. Distinct from dhcp_binding_event, which reports snooping binding changes.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "leases"
+      ],
+      "properties": {
+        "kind": {
+          "const": "dhcp_leases"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "leases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ip",
+              "mac"
+            ],
+            "properties": {
+              "ip": {
+                "type": "string",
+                "description": "IPv4 or IPv6 address in canonical text form."
+              },
+              "mac": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){5}$",
+                "description": "Lower-case, colon-separated EUI-48."
+              },
+              "client_id": {
+                "type": "string"
+              },
+              "hostname": {
+                "type": "string"
+              },
+              "server": {
+                "type": "string",
+                "description": "Name of the DHCP server instance that holds the lease."
+              },
+              "if_name": {
+                "type": "string"
+              },
+              "vlan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4095
+              },
+              "status": {
+                "enum": [
+                  "bound",
+                  "offered",
+                  "waiting",
+                  "expired",
+                  "blocked",
+                  "unknown"
+                ]
+              },
+              "binding_type": {
+                "enum": [
+                  "dynamic",
+                  "static",
+                  "unknown"
+                ]
+              },
+              "lease_seconds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "expires_in_sec": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lease_expires": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "last_seen": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "relay_ip": {
+                "type": "string",
+                "description": "IPv4 or IPv6 address in canonical text form."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

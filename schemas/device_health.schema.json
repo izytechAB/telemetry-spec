@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/device_health.schema.json",
+  "title": "Telemetry v2 message: device_health",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "const": "device_health"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "uptime_sec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reboot_reason": {
+          "type": "string"
+        },
+        "cpu_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "load": {
+          "type": "object",
+          "required": [
+            "m1",
+            "m5",
+            "m15"
+          ],
+          "properties": {
+            "m1": {
+              "type": "number"
+            },
+            "m5": {
+              "type": "number"
+            },
+            "m15": {
+              "type": "number"
+            }
+          }
+        },
+        "mem_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "total_bytes": {
+              "type": "integer"
+            },
+            "used_bytes": {
+              "type": "integer"
+            },
+            "available_bytes": {
+              "type": "integer"
+            }
+          }
+        },
+        "temp_c": {
+          "type": "number"
+        },
+        "power_w": {
+          "type": "number"
+        },
+        "boot": {
+          "type": "object",
+          "properties": {
+            "running_image": {
+              "type": "string"
+            },
+            "next_image": {
+              "type": "string"
+            },
+            "image_committed": {
+              "type": "boolean"
+            },
+            "config_saved": {
+              "type": "boolean"
+            },
+            "reload_in_sec": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rollback_in_sec": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "cpus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "avg_1m_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "avg_1h_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "max_1h_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        "mems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "type": "string"
+              },
+              "pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "total_bytes": {
+                "type": "integer"
+              },
+              "used_bytes": {
+                "type": "integer"
+              },
+              "available_bytes": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot"
+            ],
+            "properties": {
+              "slot": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "ni",
+                  "expansion",
+                  "linecard",
+                  "cmm",
+                  "other"
+                ]
+              },
+              "model": {
+                "type": "string"
+              },
+              "serial": {
+                "type": "string"
+              },
+              "hw_rev": {
+                "type": "string"
+              },
+              "part_number": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/health_status"
+              },
+              "admin": {
+                "enum": [
+                  "up",
+                  "down"
+                ]
+              },
+              "power_w": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "temps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "temp_c": {
+                "type": "number"
+              },
+              "warn_c": {
+                "type": "number"
+              },
+              "crit_c": {
+                "type": "number"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/health_status"
+              }
+            }
+          }
+        },
+        "psus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/health_status"
+              },
+              "type": {
+                "enum": [
+                  "ac",
+                  "dc",
+                  "external",
+                  "poe",
+                  "battery"
+                ]
+              },
+              "input_v": {
+                "type": "number"
+              },
+              "input_a": {
+                "type": "number",
+                "description": "input current (v0.13.0)"
+              },
+              "input_w": {
+                "type": "number",
+                "description": "input power drawn from the feed (v0.13.0)"
+              },
+              "output_v": {
+                "type": "number",
+                "description": "output voltage, main rail (v0.13.0)"
+              },
+              "output_a": {
+                "type": "number",
+                "description": "output current, main rail (v0.13.0)"
+              },
+              "output_w": {
+                "type": "number"
+              },
+              "capacity_w": {
+                "type": "number"
+              },
+              "temp_c": {
+                "type": "number",
+                "description": "the supply's own temperature (v0.13.0)"
+              },
+              "charge_pct": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "fans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/health_status"
+              },
+              "rpm": {
+                "type": "integer"
+              },
+              "speed_pct": {
+                "type": "number"
+              },
+              "min_rpm": {
+                "type": "integer",
+                "description": "low-speed threshold (v0.13.0)"
+              },
+              "airflow": {
+                "enum": [
+                  "front_to_back",
+                  "back_to_front",
+                  "unknown"
+                ],
+                "description": "front = the port side (v0.13.0)"
+              }
+            }
+          }
+        },
+        "storage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "total_bytes": {
+                "type": "integer"
+              },
+              "used_bytes": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "poe": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/health_status"
+              },
+              "budget_w": {
+                "type": "number"
+              },
+              "used_w": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "poe_ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "status": {
+                "enum": [
+                  "delivering",
+                  "searching",
+                  "disabled",
+                  "denied",
+                  "fault"
+                ]
+              },
+              "class": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "power_w": {
+                "type": "number"
+              },
+              "limit_w": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

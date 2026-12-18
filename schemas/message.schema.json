@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/message.schema.json",
+  "title": "Telemetry v2 message (any kind)",
+  "description": "A valid telemetry v2 message of any defined kind. Receivers use \"kind\" to pick the schema; unknown kinds are handled per the specification, not by this schema.",
+  "oneOf": [
+    {
+      "$ref": "device_identity.schema.json"
+    },
+    {
+      "$ref": "device_health.schema.json"
+    },
+    {
+      "$ref": "interface_counters.schema.json"
+    },
+    {
+      "$ref": "interface_state.schema.json"
+    },
+    {
+      "$ref": "sfp_inventory.schema.json"
+    },
+    {
+      "$ref": "sfp_ddm.schema.json"
+    },
+    {
+      "$ref": "mac_table.schema.json"
+    },
+    {
+      "$ref": "mac_event.schema.json"
+    },
+    {
+      "$ref": "dhcp_binding_event.schema.json"
+    },
+    {
+      "$ref": "port_violation.schema.json"
+    },
+    {
+      "$ref": "vlan_table.schema.json"
+    },
+    {
+      "$ref": "lldp_neighbors.schema.json"
+    },
+    {
+      "$ref": "stp_state.schema.json"
+    },
+    {
+      "$ref": "lag_state.schema.json"
+    },
+    {
+      "$ref": "stack_topology.schema.json"
+    },
+    {
+      "$ref": "icmp_probe.schema.json"
+    },
+    {
+      "$ref": "arp_table.schema.json"
+    },
+    {
+      "$ref": "dhcp_leases.schema.json"
+    },
+    {
+      "$ref": "neighbors.schema.json"
+    },
+    {
+      "$ref": "dhcp_binding.schema.json"
+    },
+    {
+      "$ref": "qos_queue_stats.schema.json"
+    },
+    {
+      "$ref": "agent_stats.schema.json"
+    },
+    {
+      "$ref": "command_result.schema.json"
+    },
+    {
+      "$ref": "conn_test_result.schema.json"
+    }
+  ]
+}

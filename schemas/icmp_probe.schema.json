@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/icmp_probe.schema.json",
+  "title": "Telemetry v2 message: icmp_probe",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "results"
+      ],
+      "properties": {
+        "kind": {
+          "const": "icmp_probe"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "target",
+              "ok",
+              "sent",
+              "received",
+              "loss_pct"
+            ],
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "source_ip": {
+                "type": "string"
+              },
+              "ok": {
+                "type": "boolean"
+              },
+              "sent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "received": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "loss_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "rtt_min_ms": {
+                "type": "number"
+              },
+              "rtt_avg_ms": {
+                "type": "number"
+              },
+              "rtt_max_ms": {
+                "type": "number"
+              },
+              "jitter_ms": {
+                "type": "number"
+              },
+              "payload_bytes": {
+                "type": "integer"
+              },
+              "interval_ms": {
+                "type": "integer"
+              },
+              "timeout_ms": {
+                "type": "integer"
+              },
+              "ttl": {
+                "type": "integer"
+              },
+              "measured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "duration_ms": {
+                "type": "integer"
+              },
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

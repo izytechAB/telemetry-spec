@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/sfp_ddm.schema.json",
+  "title": "Telemetry v2 message: sfp_ddm",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "modules"
+      ],
+      "properties": {
+        "kind": {
+          "const": "sfp_ddm"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "temp_c": {
+                "type": "number"
+              },
+              "voltage_v": {
+                "type": "number"
+              },
+              "tx_bias_ma": {
+                "type": "number"
+              },
+              "tx_power_dbm": {
+                "type": "number"
+              },
+              "rx_power_dbm": {
+                "type": "number"
+              },
+              "thresholds": {
+                "type": "object",
+                "properties": {
+                  "temp_c": {
+                    "type": "object",
+                    "properties": {
+                      "alarm_high": {
+                        "type": "number"
+                      },
+                      "warn_high": {
+                        "type": "number"
+                      },
+                      "warn_low": {
+                        "type": "number"
+                      },
+                      "alarm_low": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "voltage_v": {
+                    "type": "object",
+                    "properties": {
+                      "alarm_high": {
+                        "type": "number"
+                      },
+                      "warn_high": {
+                        "type": "number"
+                      },
+                      "warn_low": {
+                        "type": "number"
+                      },
+                      "alarm_low": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "tx_bias_ma": {
+                    "type": "object",
+                    "properties": {
+                      "alarm_high": {
+                        "type": "number"
+                      },
+                      "warn_high": {
+                        "type": "number"
+                      },
+                      "warn_low": {
+                        "type": "number"
+                      },
+                      "alarm_low": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "tx_power_dbm": {
+                    "type": "object",
+                    "properties": {
+                      "alarm_high": {
+                        "type": "number"
+                      },
+                      "warn_high": {
+                        "type": "number"
+                      },
+                      "warn_low": {
+                        "type": "number"
+                      },
+                      "alarm_low": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "rx_power_dbm": {
+                    "type": "object",
+                    "properties": {
+                      "alarm_high": {
+                        "type": "number"
+                      },
+                      "warn_high": {
+                        "type": "number"
+                      },
+                      "warn_low": {
+                        "type": "number"
+                      },
+                      "alarm_low": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              },
+              "alarm": {
+                "type": "object"
+              },
+              "warning": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "v": 2,
+  "kind": "port_violation",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 10,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "violations": [
+    {
+      "if_name": "eth5",
+      "if_index": 5,
+      "lag": false,
+      "source": "loop",
+      "vendor_source": "loop-protect",
+      "action": "shutdown",
+      "reason": "loop detected",
+      "wtr_sec": 300,
+      "recovery_sec": 120,
+      "since": "2026-11-26T08:45:00Z"
+    }
+  ]
+}

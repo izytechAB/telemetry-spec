@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "telemetry_url": "https://collector.example.internal/telemetry/v2",
+  "base": 60,
+  "config_refresh": 900,
+  "factors": {
+    "health": 1,
+    "if": 1,
+    "mac": 5,
+    "sfp": 5,
+    "identity": 60
+  },
+  "if_types": "ether,bond",
+  "if_exclude": "",
+  "max_body": 32768,
+  "rtt_target": "",
+  "rtt_count": 3,
+  "mtu": 1500
+}

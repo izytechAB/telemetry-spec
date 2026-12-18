@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/vlan_table.schema.json",
+  "title": "Telemetry v2 message: vlan_table",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "vlans"
+      ],
+      "properties": {
+        "kind": {
+          "const": "vlan_table"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "vlans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "admin_status": {
+                "type": "string"
+              },
+              "oper_status": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "cvlan",
+                  "svlan",
+                  "bvlan",
+                  "unknown"
+                ]
+              },
+              "tagged": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "untagged": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "mtu": {
+                "type": "integer"
+              },
+              "ip_interface": {
+                "type": "string"
+              },
+              "stp": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

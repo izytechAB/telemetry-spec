@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/stack_topology.schema.json",
+  "title": "Telemetry v2 message: stack_topology",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "members"
+      ],
+      "properties": {
+        "kind": {
+          "const": "stack_topology"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "redundant": {
+          "type": "boolean"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "primary",
+                  "secondary",
+                  "idle",
+                  "pending",
+                  "standalone",
+                  "unknown"
+                ]
+              },
+              "model": {
+                "type": "string"
+              },
+              "serial": {
+                "type": "string"
+              },
+              "software": {
+                "type": "string"
+              },
+              "hw_rev": {
+                "type": "string"
+              },
+              "part_number": {
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "oper_status": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer"
+              },
+              "uptime_sec": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "neighbors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

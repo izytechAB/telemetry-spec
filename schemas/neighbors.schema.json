@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/neighbors.schema.json",
+  "title": "Telemetry v2 message: neighbors",
+  "description": "Layer-2 neighbour discovery snapshot across protocols (LLDP, CDP, vendor protocols). Complete per run_id across all parts. For LLDP-only agents, lldp_neighbors remains valid.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "neighbors"
+      ],
+      "properties": {
+        "kind": {
+          "const": "neighbors"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "neighbors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name",
+              "protocol"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "protocol": {
+                "enum": [
+                  "lldp",
+                  "cdp",
+                  "edp",
+                  "vendor",
+                  "other"
+                ]
+              },
+              "vendor_protocol": {
+                "type": "string",
+                "description": "Name of the vendor protocol when protocol is \"vendor\"."
+              },
+              "mac": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){5}$",
+                "description": "Lower-case, colon-separated EUI-48."
+              },
+              "addresses": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "IPv4 or IPv6 address in canonical text form."
+                }
+              },
+              "identity": {
+                "type": "string",
+                "description": "Advertised system name."
+              },
+              "platform": {
+                "type": "string"
+              },
+              "software": {
+                "type": "string"
+              },
+              "board": {
+                "type": "string"
+              },
+              "port_id": {
+                "type": "string"
+              },
+              "port_desc": {
+                "type": "string"
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "age_sec": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "last_seen": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "v": 2,
+  "kind": "device_health",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 2,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "uptime_sec": 518400,
+  "cpu_pct": 7.5,
+  "load": {
+    "m1": 0.21,
+    "m5": 0.18,
+    "m15": 0.12
+  },
+  "mem_pct": 34.2,
+  "memory": {
+    "total_bytes": 1073741824,
+    "used_bytes": 367001600,
+    "available_bytes": 706740224
+  },
+  "temp_c": 48.0,
+  "power_w": 11.4,
+  "temps": [
+    {
+      "name": "board",
+      "temp_c": 48.0,
+      "warn_c": 80.0,
+      "crit_c": 95.0,
+      "status": "ok"
+    }
+  ],
+  "psus": [
+    {
+      "name": "psu1",
+      "status": "ok",
+      "type": "ac",
+      "input_v": 229.5,
+      "output_w": 11.4,
+      "input_a": 0.05,
+      "input_w": 11.6,
+      "output_v": 12.0,
+      "output_a": 0.9,
+      "temp_c": 41.0
+    }
+  ],
+  "fans": [
+    {
+      "name": "fan1",
+      "status": "ok",
+      "rpm": 4200,
+      "min_rpm": 2000,
+      "airflow": "front_to_back"
+    },
+    {
+      "name": "psu1-fan",
+      "status": "ok",
+      "rpm": 5100
+    }
+  ],
+  "storage": [
+    {
+      "name": "flash",
+      "total_bytes": 134217728,
+      "used_bytes": 41943040
+    }
+  ],
+  "boot": {
+    "running_image": "working",
+    "next_image": "working",
+    "image_committed": true,
+    "config_saved": true
+  },
+  "part": 1,
+  "parts_total": 2
+}

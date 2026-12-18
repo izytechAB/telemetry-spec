@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/port_violation.schema.json",
+  "title": "Telemetry v2 message: port_violation",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "violations"
+      ],
+      "properties": {
+        "kind": {
+          "const": "port_violation"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name",
+              "source"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "lag": {
+                "type": "boolean"
+              },
+              "source": {
+                "enum": [
+                  "port_security",
+                  "bpdu",
+                  "qos",
+                  "loop",
+                  "udld",
+                  "link_fault",
+                  "oam",
+                  "storm",
+                  "stp",
+                  "link_agg",
+                  "dhcp",
+                  "auth",
+                  "unknown"
+                ]
+              },
+              "vendor_source": {
+                "type": "string"
+              },
+              "action": {
+                "enum": [
+                  "shutdown",
+                  "discard",
+                  "restrict",
+                  "wtr",
+                  "unknown"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "wtr_sec": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recovery_sec": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recovery_max": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recovery_remain": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "since": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

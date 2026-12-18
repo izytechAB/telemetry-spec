@@ -1,0 +1,51 @@
+{
+  "v": 2,
+  "kind": "dhcp_leases",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 18,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "part": 1,
+  "parts_total": 1,
+  "leases": [
+    {
+      "ip": "198.51.100.23",
+      "mac": "00:00:5e:00:53:01",
+      "client_id": "01:00:00:5e:00:53:01",
+      "hostname": "client-23",
+      "server": "dhcp-customers",
+      "if_name": "vlan100",
+      "vlan": 100,
+      "status": "bound",
+      "binding_type": "dynamic",
+      "lease_seconds": 86400,
+      "expires_in_sec": 80000,
+      "last_seen": "2026-11-26T08:59:00Z"
+    },
+    {
+      "ip": "198.51.100.5",
+      "mac": "00:00:5e:00:53:05",
+      "hostname": "printer-5",
+      "server": "dhcp-customers",
+      "status": "bound",
+      "binding_type": "static"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "v": 2,
+  "kind": "device_identity",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 1,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "mgmt_addrs": [
+    "192.0.2.55",
+    "2001:db8:10::55"
+  ],
+  "extensions": {
+    "platform": "example-os",
+    "boot_time": "2026-11-20T04:12:00Z"
+  },
+  "auth": {
+    "kid": "k1",
+    "alg": "hmac-sha256",
+    "sig": "fCaJ4XVMTyanCtLxv4QHje6iDhhTR1pcjDMIQHXqMyk"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "v": 2,
+  "kind": "qos_queue_stats",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 22,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "part": 1,
+  "parts_total": 1,
+  "packet_counter_bits": 32,
+  "byte_counter_bits": 64,
+  "refresh_seconds": 60,
+  "queues": [
+    {
+      "if_name": "eth1",
+      "if_index": 1,
+      "queue": 0,
+      "priority": "high",
+      "tx_packets": 865882371,
+      "tx_bytes": 166610468990
+    },
+    {
+      "if_name": "eth1",
+      "if_index": 1,
+      "queue": 1,
+      "priority": "low",
+      "tx_packets": 22721294,
+      "tx_bytes": 5083874301,
+      "drop_packets": 1834,
+      "drop_bytes": 2671302
+    }
+  ]
+}

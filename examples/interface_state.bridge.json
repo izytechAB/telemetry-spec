@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "kind": "interface_state",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 4,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "interfaces": [
+    {
+      "if_name": "ether3",
+      "if_index": 3,
+      "state": {
+        "oper_status": "up",
+        "admin_status": "up",
+        "speed_mbps": 1000,
+        "duplex": "full",
+        "port_mode": "access",
+        "pvid": 10,
+        "bridge": "bridge-lan"
+      }
+    },
+    {
+      "if_name": "ether5",
+      "if_index": 5,
+      "state": {
+        "oper_status": "up",
+        "admin_status": "up",
+        "speed_mbps": 1000,
+        "duplex": "full",
+        "bridge": "bridge-guest"
+      }
+    },
+    {
+      "if_name": "ether1",
+      "if_index": 1,
+      "state": {
+        "oper_status": "up",
+        "admin_status": "up",
+        "speed_mbps": 1000,
+        "duplex": "full",
+        "port_mode": "routed"
+      }
+    }
+  ]
+}

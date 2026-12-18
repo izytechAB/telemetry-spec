@@ -1,0 +1,55 @@
+{
+  "v": 2,
+  "kind": "interface_counters",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 3,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "interfaces": [
+    {
+      "if_name": "eth1",
+      "if_index": 1,
+      "counters": {
+        "rx_bytes": 123456789012,
+        "rx_packets": 98765432,
+        "rx_errors": 3,
+        "rx_drops": 12,
+        "tx_bytes": 987654321098,
+        "tx_packets": 87654321,
+        "tx_errors": 0,
+        "tx_drops": 4,
+        "rx_unicast": 98000000,
+        "rx_broadcast": 700000,
+        "rx_multicast": 65432,
+        "rx_crc_errors": 3
+      }
+    },
+    {
+      "if_name": "sfp1",
+      "if_index": 9,
+      "counters": {
+        "rx_bytes": 5555555555,
+        "rx_packets": 4444444,
+        "tx_bytes": 6666666666,
+        "tx_packets": 5555555
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+; Discovery records for telemetry v2 (specification Section 5). Illustrative zone
+; fragment for the vendor-neutral domain example.internal. All names and addresses
+; are for documentation only.
+;
+; Each TXT record carries the same compact JSON object as GET /agent/v1/config.
+; In zone-file syntax the JSON quotes are escaped as \". An agent concatenates all
+; character-strings of one TXT record in order before parsing the JSON.
+
+$ORIGIN example.internal.
+
+; --- TXT records (primary). ---
+; Model-specific: one device family sends over HTTPS POST. The compact JSON is
+; 262 octets, more than the 255 octets one character-string can hold, so it is
+; split into two character-strings (200 + 62 octets). The agent concatenates them
+; before parsing.
+_telemetry._udp.xr-100.example-vendor   3600 IN TXT ( "{\"v\":1,\"telemetry_url\":\"https://collector.example.internal/telemetry/v2\",\"base\":60,\"config_refresh\":900,\"factors\":{\"health\":1,\"if\":1,\"mac\":5,\"sfp\":5,\"identity\":60},\"if_types\":\"ether,bond\",\"if_exclude\""
+    ":\"\",\"max_body\":32768,\"mtu\":1500,\"rtt_target\":\"\",\"rtt_count\":3}" )
+
+; Vendor-wide: cleartext JSON over UDP on port 9514, one character-string.
+_telemetry._udp.example-vendor          3600 IN TXT "{\"v\":1,\"telemetry_url\":\"udp://collector.example.internal:9514\",\"base\":60,\"mtu\":1500}"
+
+; Domain-wide default, for paths limited to the IPv6 minimum MTU.
+_telemetry._udp                         3600 IN TXT "{\"v\":1,\"telemetry_url\":\"udp://collector.example.internal:9514\",\"base\":300,\"mtu\":1280}"
+
+; --- A/AAAA fallback: same names, same walk. The address is the host of
+;     GET https://<name>/agent/v1/config (port 443 unless configured). ---
+_telemetry._udp.xr-100.example-vendor   3600 IN A     192.0.2.10
+_telemetry._udp.xr-100.example-vendor   3600 IN AAAA  2001:db8:10::10
+_telemetry._udp.example-vendor          3600 IN A     192.0.2.10
+_telemetry._udp                         3600 IN A     192.0.2.10

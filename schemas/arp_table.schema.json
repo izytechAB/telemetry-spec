@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/arp_table.schema.json",
+  "title": "Telemetry v2 message: arp_table",
+  "description": "IPv4 ARP and IPv6 neighbour (ND) cache snapshot. Complete per run_id across all parts; an empty list means no entries.",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "entries"
+      ],
+      "properties": {
+        "kind": {
+          "const": "arp_table"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ip",
+              "if_name"
+            ],
+            "properties": {
+              "ip": {
+                "type": "string",
+                "description": "IPv4 or IPv6 address in canonical text form."
+              },
+              "mac": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{2}(:[0-9a-f]{2}){5}$",
+                "description": "Lower-case, colon-separated EUI-48."
+              },
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "vlan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4095
+              },
+              "entry_type": {
+                "enum": [
+                  "dynamic",
+                  "static",
+                  "unknown"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "reachable",
+                  "stale",
+                  "delay",
+                  "probe",
+                  "incomplete",
+                  "failed",
+                  "permanent",
+                  "unknown"
+                ]
+              },
+              "age_sec": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Seconds since the entry was last confirmed, if known."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

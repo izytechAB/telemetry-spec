@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/device_identity.schema.json",
+  "title": "Telemetry v2 message: device_identity",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "const": "device_identity"
+        },
+        "mgmt_addrs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Names of the commands the agent accepts from the collector (Section 10), for example conn_test and reboot. Present when the agent supports the optional command channel."
+        }
+      }
+    }
+  ]
+}

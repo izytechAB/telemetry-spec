@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/interface_counters.schema.json",
+  "title": "Telemetry v2 message: interface_counters",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "interfaces"
+      ],
+      "properties": {
+        "kind": {
+          "const": "interface_counters"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name",
+              "counters"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "counters": {
+                "type": "object",
+                "properties": {
+                  "rx_crc_errors": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rx_align_errors": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rx_oversize": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rx_undersize": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rx_fragments": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rx_jabbers": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "collisions": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "late_collisions": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "tx_deferred": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "tx_underruns": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rx_symbol_errors": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rx_flow_drops": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

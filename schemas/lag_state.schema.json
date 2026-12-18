@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/lag_state.schema.json",
+  "title": "Telemetry v2 message: lag_state",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "lags"
+      ],
+      "properties": {
+        "kind": {
+          "const": "lag_state"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "protocol": {
+                "enum": [
+                  "lacp",
+                  "static"
+                ]
+              },
+              "admin_status": {
+                "type": "string"
+              },
+              "oper_status": {
+                "type": "string"
+              },
+              "speed_mbps": {
+                "type": "integer"
+              },
+              "partner": {
+                "type": "string"
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "if_name"
+                  ],
+                  "properties": {
+                    "if_name": {
+                      "type": "string"
+                    },
+                    "if_index": {
+                      "type": "integer"
+                    },
+                    "state": {
+                      "enum": [
+                        "up",
+                        "down",
+                        "standby",
+                        "defaulted",
+                        "unknown"
+                      ]
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "partner": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

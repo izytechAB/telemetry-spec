@@ -1,0 +1,38 @@
+{
+  "v": 2,
+  "kind": "dhcp_binding_event",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 9,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "events": [
+    {
+      "type": "learned",
+      "if_name": "eth3",
+      "vlan": 100,
+      "mac": "00:00:5e:00:53:01",
+      "ip": "198.51.100.23",
+      "lease_seconds": 86400,
+      "lease_expires": "2026-11-27T08:59:58Z",
+      "binding_type": "dynamic",
+      "at": "2026-11-26T08:59:58Z"
+    }
+  ]
+}

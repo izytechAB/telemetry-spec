@@ -1,0 +1,56 @@
+{
+  "v": 2,
+  "kind": "icmp_probe",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 16,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "results": [
+    {
+      "target": "192.0.2.10",
+      "label": "collector",
+      "source_ip": "192.0.2.55",
+      "ok": true,
+      "sent": 5,
+      "received": 5,
+      "loss_pct": 0,
+      "rtt_min_ms": 1.1,
+      "rtt_avg_ms": 1.4,
+      "rtt_max_ms": 2.0,
+      "jitter_ms": 0.3,
+      "payload_bytes": 56,
+      "interval_ms": 200,
+      "timeout_ms": 1000,
+      "ttl": 62,
+      "measured_at": "2026-11-26T08:59:55Z",
+      "duration_ms": 1050
+    },
+    {
+      "target": "203.0.113.1",
+      "label": "upstream",
+      "ok": false,
+      "sent": 5,
+      "received": 0,
+      "loss_pct": 100,
+      "error": "timeout",
+      "measured_at": "2026-11-26T08:59:57Z"
+    }
+  ]
+}

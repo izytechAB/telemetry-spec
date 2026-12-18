@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/mac_table.schema.json",
+  "title": "Telemetry v2 message: mac_table",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "if_name",
+        "entries"
+      ],
+      "properties": {
+        "kind": {
+          "const": "mac_table"
+        },
+        "if_name": {
+          "type": "string"
+        },
+        "if_index": {
+          "type": "integer"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mac"
+            ],
+            "properties": {
+              "mac": {
+                "type": "string"
+              },
+              "bind": {
+                "$ref": "common.schema.json#/$defs/mac_bind"
+              },
+              "entry_type": {
+                "type": "string",
+                "enum": [
+                  "dynamic",
+                  "static",
+                  "secure",
+                  "unknown"
+                ]
+              },
+              "domain": {
+                "$ref": "common.schema.json#/$defs/mac_domain"
+              },
+              "operation": {
+                "$ref": "common.schema.json#/$defs/mac_operation"
+              },
+              "vlan_tag": {
+                "$ref": "common.schema.json#/$defs/vlan_tag"
+              },
+              "service": {
+                "$ref": "common.schema.json#/$defs/mac_service"
+              },
+              "bridge": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Name of the virtual switch, bridge, bridge-domain or bridge-group that the entry belongs to (for example a RouterOS bridge name, a Huawei bridge-domain or bridge-group, a Linux bridge). Omitted on devices with a single flat switching domain."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

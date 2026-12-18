@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/stp_state.schema.json",
+  "title": "Telemetry v2 message: stp_state",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "bridges"
+      ],
+      "properties": {
+        "kind": {
+          "const": "stp_state"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bridges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "instance"
+            ],
+            "properties": {
+              "instance": {
+                "type": "integer"
+              },
+              "mode": {
+                "enum": [
+                  "stp",
+                  "rstp",
+                  "mstp",
+                  "pvst",
+                  "off"
+                ]
+              },
+              "bridge_id": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer"
+              },
+              "root_id": {
+                "type": "string"
+              },
+              "root_port": {
+                "type": "string"
+              },
+              "root_cost": {
+                "type": "integer"
+              },
+              "is_root": {
+                "type": "boolean"
+              },
+              "topology_changes": {
+                "type": "integer"
+              },
+              "last_change_sec": {
+                "type": "integer"
+              },
+              "ports": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "if_name"
+                  ],
+                  "properties": {
+                    "if_name": {
+                      "type": "string"
+                    },
+                    "if_index": {
+                      "type": "integer"
+                    },
+                    "role": {
+                      "enum": [
+                        "root",
+                        "designated",
+                        "alternate",
+                        "backup",
+                        "master",
+                        "disabled",
+                        "unknown"
+                      ]
+                    },
+                    "state": {
+                      "enum": [
+                        "forwarding",
+                        "learning",
+                        "listening",
+                        "blocking",
+                        "disabled",
+                        "unknown"
+                      ]
+                    },
+                    "path_cost": {
+                      "type": "integer"
+                    },
+                    "edge_port": {
+                      "type": "boolean"
+                    },
+                    "point_to_point": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

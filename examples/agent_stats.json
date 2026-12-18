@@ -1,0 +1,82 @@
+{
+  "v": 2,
+  "kind": "agent_stats",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 23,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0",
+    "install": "loaded"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "part": 1,
+  "parts_total": 1,
+  "cycles": 93,
+  "base_s": 60,
+  "overruns": 0,
+  "aborted": 0,
+  "cycle_cpu_us": {
+    "last": 17168,
+    "avg": 17022,
+    "max": 42225
+  },
+  "cycle_wall_us": {
+    "last": 908622,
+    "avg": 902110,
+    "max": 1816000
+  },
+  "calls_per_cycle": {
+    "last": 651,
+    "avg": 654,
+    "max": 706
+  },
+  "calls_total": 60860,
+  "call_errors": 0,
+  "datagrams": 879,
+  "bytes": 1021783,
+  "send_errors": 0,
+  "classes": [
+    {
+      "name": "if",
+      "every_s": 60,
+      "runs": 93,
+      "avg_us": 8597,
+      "avg_cpu_us": 8597,
+      "max_us": 23036,
+      "collect_us": 1053,
+      "collect_cpu_us": 1053,
+      "encode_us": 3515,
+      "send_us": 5654,
+      "avg_bytes": 9368,
+      "datagrams": 2
+    },
+    {
+      "name": "health",
+      "every_s": 60,
+      "runs": 93,
+      "avg_us": 3659,
+      "avg_cpu_us": 3659,
+      "max_us": 15906,
+      "collect_us": 2670,
+      "collect_cpu_us": 2670,
+      "encode_us": 151,
+      "send_us": 707,
+      "avg_bytes": 1205,
+      "datagrams": 1
+    }
+  ]
+}

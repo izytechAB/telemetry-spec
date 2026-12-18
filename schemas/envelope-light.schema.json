@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/envelope-light.schema.json",
+  "title": "Telemetry envelope v3 (light)",
+  "type": "object",
+  "description": "Slim envelope v3 of command_result and conn_test_result: no agent or device block.",
+  "required": [
+    "v",
+    "kind",
+    "ts",
+    "run_id",
+    "seq"
+  ],
+  "properties": {
+    "v": {
+      "const": 3
+    },
+    "kind": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "seq_total": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

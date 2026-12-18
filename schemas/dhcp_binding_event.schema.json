@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/dhcp_binding_event.schema.json",
+  "title": "Telemetry v2 message: dhcp_binding_event",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "events"
+      ],
+      "properties": {
+        "kind": {
+          "const": "dhcp_binding_event"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "common.schema.json#/$defs/change"
+              },
+              {
+                "required": [
+                  "ip"
+                ],
+                "properties": {
+                  "ip": {
+                    "type": "string"
+                  },
+                  "lease_seconds": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "lease_expires": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "binding_type": {
+                    "enum": [
+                      "dynamic",
+                      "static",
+                      "unknown"
+                    ]
+                  },
+                  "vlan_tag": {
+                    "$ref": "common.schema.json#/$defs/vlan_tag"
+                  },
+                  "service": {
+                    "$ref": "common.schema.json#/$defs/mac_service"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

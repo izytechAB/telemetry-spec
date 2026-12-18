@@ -1,0 +1,15 @@
+{
+  "v": 3,
+  "kind": "command_result",
+  "ts": "2026-11-26T09:00:05Z",
+  "run_id": "0b8c7d6e-1f2a-4b3c-8d4e-5f6a7b8c9d0e",
+  "seq": 1,
+  "seq_total": 1,
+  "command_id": "cmd-1",
+  "action": "conn_test",
+  "status": "completed",
+  "result": {
+    "ok": true,
+    "rtt_avg_ms": 2.4
+  }
+}

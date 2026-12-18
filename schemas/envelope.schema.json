@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/envelope.schema.json",
+  "title": "Telemetry v2 envelope",
+  "description": "Fields shared by every telemetry v2 message (except the light envelope, see envelope-light.schema.json). Unknown fields MUST be ignored by receivers.",
+  "type": "object",
+  "required": [
+    "v",
+    "kind",
+    "ts",
+    "run_id",
+    "seq",
+    "agent",
+    "device"
+  ],
+  "properties": {
+    "v": {
+      "const": 2
+    },
+    "kind": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "seq_total": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "datagrams in the cycle; agents that take commands in the ACK (CPE agent 0.1.40+)"
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "install": {
+          "type": "string",
+          "enum": [
+            "baked",
+            "loaded"
+          ],
+          "description": "baked = built into the device firmware, loaded = loaded by hand onto stock firmware (v0.12.0)"
+        },
+        "firmware": {
+          "type": "string",
+          "description": "version of the firmware the agent is built into, when install is baked (v0.12.0)"
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": [
+        "hostname"
+      ],
+      "properties": {
+        "hostname": {
+          "type": "string"
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "serial": {
+          "type": "string"
+        },
+        "software": {
+          "type": "string"
+        }
+      }
+    },
+    "path_rtt": {
+      "$ref": "common.schema.json#/$defs/path_rtt"
+    },
+    "proxy": {
+      "type": "object",
+      "required": [
+        "name",
+        "netobject_id",
+        "mgmt_ip"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string"
+        },
+        "netobject_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "mgmt_ip": {
+          "type": "string"
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relay": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "src"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "src": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "auth": {
+      "type": "object",
+      "description": "Optional message authentication. When present it MUST be the last member of the serialized JSON object; see the specification, Security Considerations.",
+      "required": [
+        "kid",
+        "alg",
+        "sig"
+      ],
+      "properties": {
+        "kid": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Key identifier agreed out of band."
+        },
+        "alg": {
+          "enum": [
+            "hmac-sha256"
+          ]
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "base64url (no padding) of the 32-octet HMAC-SHA-256 value."
+        }
+      }
+    }
+  }
+}

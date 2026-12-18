@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/conn_test_result.schema.json",
+  "title": "Telemetry v2 message: conn_test_result",
+  "allOf": [
+    {
+      "$ref": "envelope-light.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "test"
+      ],
+      "properties": {
+        "kind": {
+          "const": "conn_test_result"
+        },
+        "test": {
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

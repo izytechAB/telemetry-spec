@@ -1,0 +1,61 @@
+{
+  "v": 2,
+  "kind": "device_health",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 2,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "part": 2,
+  "parts_total": 2,
+  "modules": [
+    {
+      "slot": "1",
+      "type": "ni",
+      "model": "XR-100",
+      "serial": "EX0123456789",
+      "hw_rev": "03",
+      "part_number": "XR-100-A",
+      "status": "ok",
+      "admin": "up"
+    }
+  ],
+  "cpus": [
+    {
+      "name": "cpu0",
+      "pct": 7.5,
+      "avg_1m_pct": 8.1,
+      "avg_1h_pct": 7.9,
+      "max_1h_pct": 21.0
+    },
+    {
+      "name": "cpu1",
+      "pct": 6.9
+    }
+  ],
+  "mems": [
+    {
+      "unit": "1",
+      "pct": 34.2,
+      "total_bytes": 1073741824,
+      "used_bytes": 367001600,
+      "available_bytes": 706740224
+    }
+  ]
+}

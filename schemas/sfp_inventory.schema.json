@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/sfp_inventory.schema.json",
+  "title": "Telemetry v2 message: sfp_inventory",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "modules"
+      ],
+      "properties": {
+        "kind": {
+          "const": "sfp_inventory"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "if_name"
+            ],
+            "properties": {
+              "if_name": {
+                "type": "string"
+              },
+              "present": {
+                "type": "boolean"
+              },
+              "form_factor": {
+                "type": "string"
+              },
+              "vendor": {
+                "type": "string"
+              },
+              "part_number": {
+                "type": "string"
+              },
+              "serial": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "connector": {
+                "type": "string"
+              },
+              "wavelength_nm": {
+                "type": "integer"
+              },
+              "bitrate_mbps": {
+                "type": "integer"
+              },
+              "oui": {
+                "type": "string"
+              },
+              "compliance": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "speeds_mbps": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "media": {
+                "enum": [
+                  "smf",
+                  "mmf",
+                  "copper",
+                  "dac",
+                  "aoc"
+                ]
+              },
+              "reach_m": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "smf",
+                    "om1",
+                    "om2",
+                    "om3",
+                    "om4",
+                    "copper"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "nominal_bitrate_mbps": {
+                "type": "integer"
+              },
+              "ddm_supported": {
+                "type": "boolean"
+              },
+              "a0_hex": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{192}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

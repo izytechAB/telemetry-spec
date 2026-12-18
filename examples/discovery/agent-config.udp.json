@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "telemetry_url": "udp://collector.example.internal:9514",
+  "base": 60,
+  "config_refresh": 900,
+  "factors": {
+    "health": 1,
+    "if": 1,
+    "mac": 10,
+    "identity": 60
+  },
+  "mtu": 1500
+}

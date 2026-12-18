@@ -1,0 +1,39 @@
+{
+  "v": 2,
+  "kind": "mac_table",
+  "ts": "2026-11-26T09:00:00Z",
+  "run_id": "3f6c1d2e-8a4b-4c57-9e10-5b7d2a9c4e61",
+  "seq": 7,
+  "agent": {
+    "name": "example-agent",
+    "version": "1.0.0"
+  },
+  "device": {
+    "hostname": "edge-rtr-01",
+    "vendor": "example-vendor",
+    "model": "XR-100",
+    "serial": "EX0123456789",
+    "software": "1.4.2"
+  },
+  "path_rtt": {
+    "ok": true,
+    "ms": 3.8,
+    "method": "udp_echo",
+    "target": "192.0.2.10:9514",
+    "measured_at": "2026-11-26T09:00:00Z"
+  },
+  "if_name": "eth3",
+  "if_index": 3,
+  "part": 2,
+  "parts_total": 2,
+  "entries": [
+    {
+      "mac": "00:00:5e:00:53:06",
+      "bind": {
+        "type": "vlan",
+        "name": "100"
+      },
+      "entry_type": "dynamic"
+    }
+  ]
+}

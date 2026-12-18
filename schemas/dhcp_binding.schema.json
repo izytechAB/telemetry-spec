@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/dhcp_binding.schema.json",
+  "title": "Telemetry v2 message: dhcp_binding",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "bindings"
+      ],
+      "properties": {
+        "kind": {
+          "const": "dhcp_binding"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mac",
+              "ip",
+              "vlan"
+            ],
+            "properties": {
+              "mac": {
+                "type": "string"
+              },
+              "ip": {
+                "type": "string"
+              },
+              "vlan": {
+                "type": "integer"
+              },
+              "if_name": {
+                "type": "string"
+              },
+              "if_index": {
+                "type": "integer"
+              },
+              "lease_seconds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "binding_type": {
+                "enum": [
+                  "dynamic",
+                  "static",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

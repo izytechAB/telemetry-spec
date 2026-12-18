@@ -1,0 +1,14 @@
+{
+  "v": 3,
+  "kind": "conn_test_result",
+  "ts": "2026-11-26T09:00:06Z",
+  "run_id": "7a1e5b3c-2d4f-4a6b-9c8d-0e1f2a3b4c5d",
+  "seq": 1,
+  "seq_total": 1,
+  "test": {
+    "target": "203.0.113.1",
+    "ok": true,
+    "rtt_avg_ms": 3.1,
+    "loss_pct": 0
+  }
+}

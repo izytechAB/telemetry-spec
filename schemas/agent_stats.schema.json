@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/agent_stats.schema.json",
+  "title": "Telemetry v2 message: agent_stats",
+  "description": "the on-device agent's own cost: CPU (busy us) and device calls per cycle, per class (v0.12.0)",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "classes"
+      ],
+      "properties": {
+        "kind": {
+          "const": "agent_stats"
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cycles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "base_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "overruns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aborted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cycle_cpu_us": {
+          "type": "object",
+          "required": [
+            "last",
+            "avg",
+            "max"
+          ],
+          "properties": {
+            "last": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "avg": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "cycle_wall_us": {
+          "type": "object",
+          "required": [
+            "last",
+            "avg",
+            "max"
+          ],
+          "properties": {
+            "last": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "avg": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "calls_per_cycle": {
+          "type": "object",
+          "required": [
+            "last",
+            "avg",
+            "max"
+          ],
+          "properties": {
+            "last": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "avg": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "calls_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "call_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "datagrams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "send_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "runs",
+              "avg_us",
+              "avg_cpu_us"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "every_s": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "runs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "avg_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "avg_cpu_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "collect_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "collect_cpu_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "encode_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "send_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "avg_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "datagrams": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

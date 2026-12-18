@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://izytech.se/telemetry/schemas/v2/agent-config.schema.json",
+  "title": "Agent configuration (the JSON object returned by GET /agent/v1/config and carried by a discovery TXT record)",
+  "description": "JSON object returned by GET /agent/v1/config (specification Section 5.4, Section 5.5). A discovery TXT record carries the same compact JSON object: all character-strings of one TXT record are concatenated in order before parsing (Section 5.2). Unknown members are ignored.",
+  "type": "object",
+  "required": [
+    "telemetry_url"
+  ],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1,
+      "default": 1,
+      "description": "Configuration format version."
+    },
+    "telemetry_url": {
+      "type": "string",
+      "pattern": "^(https?|udp)://[^/\\s]+(/\\S*)?$",
+      "description": "Where the agent sends telemetry. http:// or https:// with a path (HTTP POST); udp:// for cleartext JSON over UDP."
+    },
+    "base": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 60,
+      "description": "Base interval in seconds."
+    },
+    "config_refresh": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 900,
+      "description": "Seconds between configuration fetches."
+    },
+    "factors": {
+      "type": "object",
+      "description": "Class of data -> run every N cycles; 0 = off. Class names are agent-defined.",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "if_types": {
+      "type": "string",
+      "description": "Interface types in scope, comma-separated; * = all."
+    },
+    "if_exclude": {
+      "type": "string",
+      "default": "",
+      "description": "Interfaces whose name matches are left out."
+    },
+    "max_body": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Largest body in octets; larger bodies are split into parts."
+    },
+    "mtu": {
+      "type": "integer",
+      "minimum": 576,
+      "maximum": 65535,
+      "description": "Path MTU in octets used to bound UDP datagram size."
+    },
+    "rtt_target": {
+      "type": "string",
+      "default": "",
+      "description": "path_rtt target. Empty = host of telemetry_url."
+    },
+    "rtt_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 3,
+      "description": "Probes per measurement; 0 = off."
+    }
+  },
+  "additionalProperties": true
+}
